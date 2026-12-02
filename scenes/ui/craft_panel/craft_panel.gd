@@ -1,6 +1,8 @@
 extends Control
 class_name CraftPanel
 
+signal on_craft_panel_closed
+
 @export var recipes: Array[CraftData]
 
 @onready var container: GridContainer = %Container
@@ -55,6 +57,15 @@ func update_material_information() -> void:
 	var req_2: int = mat_2.amount * amount_selected
 	material_2_qty.text =  "%s/%s" % [req_2, Inventory.count_item(mat_2.item)]
 
+func can_craft_item() -> bool:
+	var mat_1 = button_selected.data.craft_materials[0]
+	var mat_2 = button_selected.data.craft_materials[1]
+	
+	var req_1: int = mat_1.amount * amount_selected
+	var req_2: int = mat_2.amount * amount_selected
+	
+	return Inventory.count_item(mat_1.item) >= req_1 and Inventory.count_item(mat_2.item) >= req_2
+
 func _on_button_pressed(craft_button: CraftButton) -> void:
 	if not materials_container.visible:
 		materials_container.show()
@@ -67,3 +78,27 @@ func _on_close_button_pressed() -> void:
 	EventBus.pause(false)
 	hide()
 	materials_container.hide()
+	on_craft_panel_closed.emit()
+
+
+func _on_remove_button_pressed() -> void:
+	amount_selected = max(1, amount_selected - 1)
+	update_material_information()
+
+
+func _on_add_button_pressed() -> void:
+	amount_selected += 1
+	update_material_information()
+
+
+func _on_craft_button_pressed() -> void:
+	if can_craft_item():
+			var mat_1 = button_selected.data.craft_materials[0]
+			var mat_2 = button_selected.data.craft_materials[1]
+			
+			Inventory.remove_item(mat_1.item, mat_1.amount * amount_selected)
+			Inventory.remove_item(mat_2.item, mat_2.amount * amount_selected)
+			Inventory.add_item(button_selected.data.craft_item, amount_selected)
+			
+			amount_selected = 1
+			update_material_information()

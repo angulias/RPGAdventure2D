@@ -15,6 +15,7 @@ class_name HUD
 @onready var stats_panel: StatsPanel = %StatsPanel
 @onready var skills_panel: SkillsPanel = %SkillsPanel
 @onready var shop_panel: Control = $ShopPanel
+@onready var craft_panel: CraftPanel = $CraftPanel
 
 @onready var grabbed_slot: InventorySlot = $GrabbedSlot
 
@@ -58,6 +59,14 @@ func open_npc_panel(type: NPC.NPCType) -> void:
 	match type:
 			NPC.NPCType.SHOP:
 				shop_panel.show()
+			NPC.NPCType.CRAFTING:
+				craft_panel.show()
+				if !inventory_panel.visible:
+					inventory_panel.show()
+
+func _on_craft_panel_closed() -> void:
+	if inventory_panel.visible:
+		inventory_panel.hide()
 
 func _on_equipement_button_pressed() -> void:
 	equipment_panel.visible = not equipment_panel.visible

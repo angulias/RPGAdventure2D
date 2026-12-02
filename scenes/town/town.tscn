@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://iaobwkhdsded" path="res://scenes/town/hud.gd" id="9_svnup"]
 [ext_resource type="Texture2D" uid="uid://cia2cbalqjyso" path="res://assets/Sprites/Bag.png" id="10_svnup"]
 [ext_resource type="Texture2D" uid="uid://mm445ygdhav3" path="res://assets/Sprites/stats.png" id="11_yr8sw"]
+[ext_resource type="Resource" uid="uid://cr5oaf3g2np87" path="res://data/foods/item_food_shrimp.tres" id="12_v43t5"]
 [ext_resource type="Texture2D" uid="uid://xyak03jnq3mj" path="res://assets/Sprites/Rune.png" id="12_w25xm"]
 [ext_resource type="Resource" uid="uid://ck714sap0jbwa" path="res://data/potions/item_mana_small_5.tres" id="12_wacgc"]
 [ext_resource type="Resource" uid="uid://cruy03njgy02i" path="res://data/equipments/item_equip_helmet_common.tres" id="13_s1uhr"]
@@ -23,6 +24,7 @@
 [ext_resource type="Resource" uid="uid://bsqs6k42ughm3" path="res://data/potions/item_hp_small_2.tres" id="21_fwdo8"]
 [ext_resource type="PackedScene" uid="uid://gw3n85iawym3" path="res://scenes/ui/inventory_panel/inventory_slot.tscn" id="22_fwdo8"]
 [ext_resource type="PackedScene" uid="uid://dd51ee340vgoi" path="res://scenes/ui/shop_panel/shop_panel.tscn" id="24_88c50"]
+[ext_resource type="PackedScene" uid="uid://dlgsvajph4gy" path="res://scenes/ui/craft_panel/craft_panel.tscn" id="25_4jv80"]
 [ext_resource type="PackedScene" uid="uid://s8qngjo8b4et" path="res://scenes/ui/dialogue_panel/dialogue_panel.tscn" id="26_4axs1"]
 [ext_resource type="Script" uid="uid://c50ahxten4p5s" path="res://scenes/enemy/enemy_zone.gd" id="26_o16h7"]
 [ext_resource type="PackedScene" uid="uid://casmicpqro64k" path="res://scenes/enemy/enemy_mouse.tscn" id="27_iu42p"]
@@ -1301,6 +1303,11 @@ item = ExtResource("13_s1uhr")
 position = Vector2(141, -111)
 item = ExtResource("14_hhop4")
 
+[node name="DropItem5" parent="." unique_id=1174775070 instance=ExtResource("20_vky2r")]
+position = Vector2(132, -38)
+item = ExtResource("12_v43t5")
+amount = 50
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1052973517 node_paths=PackedStringArray("skill_buttons")]
 script = ExtResource("9_svnup")
 skill_buttons = [NodePath("ActionButtons/MarginContainer/HBoxContainer/EquippedSkillButton"), NodePath("ActionButtons/MarginContainer/HBoxContainer/EquippedSkillButton2"), NodePath("ActionButtons/MarginContainer/HBoxContainer/EquippedSkillButton3"), NodePath("ActionButtons/MarginContainer/HBoxContainer/EquippedSkillButton4")]
@@ -1607,6 +1614,9 @@ visible = false
 process_mode = 3
 visible = false
 
+[node name="CraftPanel" parent="HUD" unique_id=958083922 instance=ExtResource("25_4jv80")]
+visible = false
+
 [node name="EnemyZones" type="Node2D" parent="." unique_id=243758492]
 
 [node name="Zone_1" type="Area2D" parent="EnemyZones" unique_id=341085157]
@@ -1692,6 +1702,7 @@ position = Vector2(48, -8)
 
 [node name="NPCKnight" parent="NPCs" unique_id=1422331121 instance=ExtResource("38_8qmit")]
 position = Vector2(88, -88)
+type = 3
 dialogue = ExtResource("40_v43t5")
 
 [node name="NPCFighter" parent="NPCs" unique_id=627189313 instance=ExtResource("39_486pw")]
@@ -1727,3 +1738,4 @@ position = Vector2(-168, -48)
 [connection signal="pressed" from="HUD/MainButtons/MarginContainer/HBoxContainer/InventoryButton" to="HUD" method="_on_inventory_button_pressed"]
 [connection signal="pressed" from="HUD/MainButtons/MarginContainer/HBoxContainer/StatsButton" to="HUD" method="_on_stats_button_pressed"]
 [connection signal="pressed" from="HUD/MainButtons/MarginContainer/HBoxContainer/SkillsButton" to="HUD" method="_on_skills_button_pressed"]
+[connection signal="on_craft_panel_closed" from="HUD/CraftPanel" to="HUD" method="_on_craft_panel_closed"]
